@@ -1,0 +1,329 @@
+{
+  "site": {
+    "campaignTitle": "페이지 제목을 여기에 입력하세요",
+    "welcomeHeadline": "OO회중에 오신 것을 환영합니다! (회중 이름으로 바꾸세요)",
+    "headerDescription": "이 페이지에서 무엇을 안내하는지 한두 문장으로 적어 주세요. 하단 연락처로 문의할 수 있다고 적어도 좋습니다.",
+    "footerCampaignLine": "푸터 한 줄 · 캠페인명 · 회중명 등을 적어 주세요",
+    "shareNotice": "이 링크를 누구와까지 공유해도 되는지 한 문장으로 적어 주세요.",
+    "contact": {
+      "namePlaceholder": "연락 담당자 이름",
+      "phoneDisplay": "010-0000-0000",
+      "phoneTel": "01000000000",
+      "emailDisplay": "이메일@표시.com",
+      "emailMailto": "email@example.com"
+    },
+    "ui": {
+      "headerKicker": "안내 페이지",
+      "headerLoadingTitle": "안내를 불러오는 중입니다",
+      "navAria": "페이지 전환",
+      "navLoading": "목차 불러오는 중…",
+      "contentLoading": "콘텐츠를 불러오는 중입니다…",
+      "emptySections": "표시할 섹션이 없습니다. public/data.json의 sections 항목을 확인해 주세요.",
+      "retryButton": "다시 시도",
+      "shareNoteAria": "링크 공유 관련 안내",
+      "contactPrefix": "연락 담당자:",
+      "contactNameSuffix": "형제",
+      "dataLoadFailed": "데이터를 불러오지 못했습니다 ({status})",
+      "errorUnknown": "알 수 없는 오류",
+      "welcomeHeroAria": "환영 이미지 영역",
+      "welcomeHeroImgAlt": "환영 이미지",
+      "groupPhotoPlaceholder": "회중 성원 사진",
+      "wifiSsidLabel": "Wi-Fi 이름",
+      "wifiPasswordLabel": "비밀번호",
+      "parkingPhotoHint": "사진 삽입",
+      "parkingSwipeHint": "좌우로 넘겨 보세요",
+      "parkingSliderAria": "주차장 사진 슬라이더",
+      "photoSlotAriaTemplate": "{label} 사진 자리",
+      "mapPlaceholderAria": "주차장 약도 또는 지도 이미지 자리",
+      "restaurantWalkBadge": "도보",
+      "serviceSectionAria": "봉사 안내",
+      "etcSectionAria": "기타 안내"
+    }
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "navLabel": "소개",
+      "theme": "intro",
+      "blocks": [
+        {
+          "type": "sectionHeader",
+          "eyebrow": "Intro",
+          "title": "소개",
+          "titleId": "panel-title"
+        },
+        {
+          "type": "welcomeHero",
+          "headline": "OO회중에 오신 것을 환영합니다! (소개 탭 큰 글씨)",
+          "imageSrc": ""
+        },
+        {
+          "type": "statsGrid",
+          "items": [
+            { "title": "회중 규모", "value": "??명", "hint": "성원 수" },
+            { "title": "배정 게스트", "value": "??명", "hint": "게스트 인원" },
+            { "title": "일일 평균 참여", "value": "?명", "hint": "참석 추정" }
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "회중을 소개하는 짧은 문장을 여기에 적어 주세요."
+        },
+        {
+          "type": "imagePlaceholder",
+          "variant": "groupPhoto",
+          "src": "",
+          "alt": "회중 성원 사진 자리",
+          "caption": "여러분을 맞이하는 일을 기쁘게 기대하고 있습니다"
+        }
+      ]
+    },
+    {
+      "id": "meeting",
+      "navLabel": "집회",
+      "theme": "meeting",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "titleId": "panel-title",
+          "text": "집회 시간 및 장소 안내"
+        },
+        {
+          "type": "addressCta",
+          "venueLabel": "왕국회관",
+          "address": "왕국회관 주소를 시·구·길·건물·층까지 적어 주세요",
+          "mapUrl": "https://example.com",
+          "mapButtonText": "지도 보기"
+        },
+        {
+          "type": "meetingTimeCards",
+          "cards": [
+            {
+              "variant": "sky",
+              "eyebrow": "주중 집회",
+              "timeLabel": "금요일 저녁",
+              "timeDisplay": "7:30",
+              "timeDatetime": "19:30",
+              "description": "주중 프로그램이 있습니다."
+            },
+            {
+              "variant": "indigo",
+              "eyebrow": "주말 집회",
+              "timeLabel": "일요일 오후",
+              "timeDisplay": "4:00",
+              "timeDatetime": "16:00",
+              "description": "주말 공개 연설과 모임입니다."
+            }
+          ]
+        },
+        {
+          "type": "wifiBox",
+          "title": "주소 · Wi-Fi",
+          "venueName": "왕국회관",
+          "address": "Wi-Fi 안내에 쓸 주소(보통 회관 주소와 동일)",
+          "ssid": "Wi-Fi 이름",
+          "password": "Wi-Fi 비밀번호",
+          "footnote": "Wi-Fi 정보가 바뀌면 회중 안내에 맞게 이쪽도 함께 수정해 주세요."
+        },
+        {
+          "type": "scriptureFigure",
+          "reference": "「히브리서 10:24, 25」",
+          "quote": "“서로 생각해 주어 사랑과 훌륭한 일을 고무 하며, 일부 사람들의 습관처럼 함께 모이는 일을 그만두지 말고, 오히려 서로 격려하며 그날이 다가오는 것을 볼수록 더더욱 그렇게 합시다.”",
+          "caption": "가능하면 집회에 참석하여 즐거운 교제를 나누시기 바랍니다."
+        },
+        {
+          "type": "imagePlaceholder",
+          "variant": "kingdomHall",
+          "src": "",
+          "alt": "왕국회관 전경 사진 자리",
+          "lines": ["왕국회관 전경", "사진을 넣을 수 있는 영역입니다"]
+        }
+      ]
+    },
+    {
+      "id": "parking",
+      "navLabel": "주차",
+      "theme": "parking",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "titleId": "parking-panel-title",
+          "text": "주차 정보",
+          "style": "parkingHero"
+        },
+        {
+          "type": "parkingGallery",
+          "badge": "!",
+          "title": "주차장 입구 · 내부 모습",
+          "items": [
+            { "label": "주차장 입구", "src": "" },
+            { "label": "내부 모습 1", "src": "" },
+            { "label": "내부 모습 2", "src": "" }
+          ]
+        },
+        {
+          "type": "noticeList",
+          "title": "주차장 이용 시 주의사항",
+          "items": [
+            "보행자 통로와 소방시설, 장애인 전용 구역에는 주차하지 마세요.",
+            "좁은 통로이므로 출·입차 시 서행하고 주변을 확인해 주세요.",
+            "특별 안내가 있을 경우 담당자 지시에 따라 주세요."
+          ]
+        },
+        {
+          "type": "mapPlaceholder",
+          "badge": "■",
+          "title": "주차장 약도 · 지도",
+          "mainLabel": "약도 · 지도 이미지",
+          "description": "주차장 위치를 한눈에 볼 수 있도록 도면 또는 지도 이미지를 넣어 주세요.",
+          "imageSrc": ""
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "navLabel": "봉사",
+      "theme": "service",
+      "blocks": [
+        {
+          "type": "subsection",
+          "titleId": "service-maryeon-title",
+          "title": "봉사 마련",
+          "children": [
+            {
+              "type": "imagePlaceholder",
+              "variant": "serviceTable",
+              "src": "",
+              "alt": "마련표 이미지 자리",
+              "lines": ["마련표 이미지", "여기에 마련표 사진을 넣어 주세요"]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "titleId": "service-place-title",
+          "title": "봉사 모임 장소",
+          "children": [
+            {
+              "type": "paragraph",
+              "text": "모임 장소 이름을 아래에 작성해 주세요."
+            },
+            { "type": "highlight", "text": "???" },
+            {
+              "type": "imagePlaceholder",
+              "variant": "servicePlace",
+              "src": "",
+              "alt": "모임 장소 관련 사진 자리",
+              "lines": ["장소 관련 사진", "사진 삽입"]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "titleId": "service-notes-title",
+          "title": "봉사 시 유의사항",
+          "children": [
+            {
+              "type": "numberedList",
+              "items": [
+                "안내자의 지시와 지정 구역을 준수하고, 안내에 따라 모여 주세요.",
+                "미끄럽거나 물이 고인 곳에서는 발을 조심하고, 전시대를 옮길 때는 무리하지 마세요.",
+                "차량을 이용할 때는 주차 규칙과 안전 수칙을 지켜 주세요.",
+                "인도자와 동료 봉사자를 배려하고 협력해 주세요.",
+                "전시대는 사용 후 지정된 장소에 정리해 주세요.",
+                "일정이 변경되거나 담당 지시가 있을 때는 즉시 따라 주세요."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "titleId": "service-map-title",
+          "title": "구역 및 전시대",
+          "children": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "구역",
+              "accent": "emerald"
+            },
+            {
+              "type": "imagePlaceholder",
+              "variant": "regionMap",
+              "src": "",
+              "alt": "구역 지도 사진 자리",
+              "lines": ["구역 지도", "이미지 삽입 (큰 사진용)"]
+            },
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "전시대",
+              "accent": "sky"
+            },
+            {
+              "type": "imagePlaceholder",
+              "variant": "standMap",
+              "src": "",
+              "alt": "전시대 위치 사진 자리",
+              "lines": ["전시대 위치", "이미지 삽입 (큰 사진용)"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "navLabel": "기타",
+      "theme": "etc",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "titleId": "etc-intro-title",
+          "text": "기타"
+        },
+        {
+          "type": "imagePlaceholder",
+          "variant": "generic",
+          "src": "",
+          "alt": "기타 사진 자리"
+        },
+        {
+          "type": "paragraph",
+          "variant": "stone",
+          "text": "기타 유의 사항, 주변 편의시설 등 분류하기 어려운 안내는 여기에 모아 두면 정리하기 쉽습니다."
+        },
+        {
+          "type": "restaurants",
+          "titleId": "nearby-food-title",
+          "title": "근처 식당 정보",
+          "description": "집회나 봉사 중 식사가 필요할 때 참고해 보세요. 실제 영업 시간은 매장 안내를 확인해 주세요.",
+          "items": [
+            {
+              "name": "○○ 한식당",
+              "description": "해장에도 좋고, 든든하게 한 끼 하기 좋은 집밥 같은 맛이에요.",
+              "walk": "회관에서 도보 약 5분"
+            },
+            {
+              "name": "△△ 김밥·분식",
+              "description": "가뱭게 먹기 좋은 김밥과 분식, 포장도 가능해요.",
+              "walk": "회관에서 도보 약 4분"
+            },
+            {
+              "name": "◇◇ 한상차림",
+              "description": "반찬 구성이 정갈해서 나눠 먹기 부담이 적어요.",
+              "walk": "회관에서 도보 약 7분"
+            },
+            {
+              "name": "□□ 카페",
+              "description": "잠시 앉아 커피 한잔하기 좋은 조용한 분위기예요.",
+              "walk": "회관에서 도보 약 6분"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

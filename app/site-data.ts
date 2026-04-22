@@ -1,3 +1,7 @@
+import type { SiteUiStrings } from "./site-ui";
+
+export type { SiteUiStrings } from "./site-ui";
+
 export type SectionTheme = "intro" | "meeting" | "parking" | "service" | "etc";
 
 export interface SiteContact {
@@ -15,6 +19,7 @@ export interface SiteMeta {
   footerCampaignLine: string;
   shareNotice: string;
   contact: SiteContact;
+  ui?: SiteUiStrings;
 }
 
 export type SiteBlock =
@@ -48,7 +53,6 @@ export type SiteBlock =
       text: string;
       titleId?: string;
       style?: "parkingHero";
-      /** level 3 전용: 소제목 색조 */
       accent?: "emerald" | "sky";
     }
   | { type: "paragraph"; text: string; variant?: "slate" | "stone" }

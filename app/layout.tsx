@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { Noto_Sans_KR, Noto_Serif_KR } from "next/font/google";
+import type { SiteData } from "./site-data";
 import "./globals.css";
 
 const notoSansKr = Noto_Sans_KR({
@@ -16,10 +19,22 @@ const notoSerifKr = Noto_Serif_KR({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "2026 서울 대도시 캠페인",
-  description: "서울화곡남부회중 방문 안내. 소개, 집회, 주차, 봉사, 기타 정보를 확인할 수 있습니다.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const filePath = path.join(process.cwd(), "public", "data.json");
+    const raw = await readFile(filePath, "utf-8");
+    const data = JSON.parse(raw) as SiteData;
+    return {
+      title: data.site.campaignTitle,
+      description: data.site.headerDescription,
+    };
+  } catch {
+    return {
+      title: "안내 페이지",
+      description: "안내 정보를 확인할 수 있습니다.",
+    };
+  }
+}
 
 export default function RootLayout({
   children,

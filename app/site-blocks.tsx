@@ -1,4 +1,6 @@
 import type { SiteBlock, SiteSection, SectionTheme } from "./site-data";
+import type { SiteUi } from "./site-ui";
+import { photoSlotAria } from "./site-ui";
 
 const SECTION_SHELL: Record<
   SectionTheme,
@@ -15,11 +17,11 @@ const SECTION_SHELL: Record<
   etc: "space-y-10 rounded-3xl border border-stone-200/90 bg-gradient-to-b from-[#fdfaf5] via-white to-amber-50/40 p-6 shadow-sm ring-1 ring-amber-100/60 sm:p-10",
 };
 
-function SectionImagePlaceholder({ label }: { label: string }) {
+function SectionImagePlaceholder({ label, ui }: { label: string; ui: SiteUi }) {
   return (
     <div
       role="img"
-      aria-label={`${label} 사진 자리`}
+      aria-label={photoSlotAria(ui, label)}
       className="aspect-[4/3] w-full max-w-2xl rounded-2xl bg-stone-300/80 ring-1 ring-stone-400/30"
     />
   );
@@ -55,7 +57,7 @@ function MediaOrPlaceholder({
   );
 }
 
-function renderBlock(block: SiteBlock, disambiguator: string) {
+function renderBlock(block: SiteBlock, disambiguator: string, ui: SiteUi) {
   switch (block.type) {
     case "sectionHeader":
       return (
@@ -79,13 +81,13 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
           key={disambiguator}
           className="relative flex min-h-[200px] w-full items-center justify-center overflow-hidden rounded-2xl sm:min-h-[260px] md:min-h-[300px]"
           role="img"
-          aria-label="환영 이미지 영역"
+          aria-label={ui.welcomeHeroAria}
         >
           {block.imageSrc && block.imageSrc.trim() ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={block.imageSrc}
-              alt="환영 이미지"
+              alt={ui.welcomeHeroImgAlt}
               className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
@@ -177,7 +179,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
                 />
               ) : block.variant === "groupPhoto" ? (
                 <span className="text-sm font-medium text-stone-500/90">
-                  회중 성원 사진
+                  {ui.groupPhotoPlaceholder}
                 </span>
               ) : (
                 lines.map((line, i) => (
@@ -285,7 +287,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
       }
       return (
         <div key={disambiguator} className="space-y-4">
-          <SectionImagePlaceholder label={block.alt} />
+          <SectionImagePlaceholder label={block.alt} ui={ui} />
         </div>
       );
     }
@@ -416,13 +418,13 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
           </p>
           <dl className="mt-5 grid gap-4 border-t border-slate-200/90 pt-5 sm:grid-cols-2">
             <div className="rounded-xl bg-white/80 px-4 py-3 ring-1 ring-slate-200/60">
-              <dt className="text-xs font-semibold text-slate-500">Wi-Fi 이름</dt>
+              <dt className="text-xs font-semibold text-slate-500">{ui.wifiSsidLabel}</dt>
               <dd className="mt-1 font-mono text-sm font-medium text-slate-900">
                 {block.ssid}
               </dd>
             </div>
             <div className="rounded-xl bg-white/80 px-4 py-3 ring-1 ring-slate-200/60">
-              <dt className="text-xs font-semibold text-slate-500">비밀번호</dt>
+              <dt className="text-xs font-semibold text-slate-500">{ui.wifiPasswordLabel}</dt>
               <dd className="mt-1 font-mono text-sm font-medium text-slate-900">
                 {block.password}
               </dd>
@@ -478,14 +480,14 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
                 ) : (
                   <div
                     role="img"
-                    aria-label={`${item.label} 사진 자리`}
+                    aria-label={photoSlotAria(ui, item.label)}
                     className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-amber-300/70 bg-gradient-to-br from-amber-100/60 to-orange-100/40 p-3 text-center shadow-sm ring-1 ring-white/80"
                   >
                     <span className="text-xs font-semibold text-amber-900/80">
                       {item.label}
                     </span>
                     <span className="text-[0.65rem] text-amber-800/60">
-                      사진 삽입
+                      {ui.parkingPhotoHint}
                     </span>
                   </div>
                 )}
@@ -497,7 +499,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
             className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 sm:hidden [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             role="region"
             aria-roledescription="carousel"
-            aria-label="주차장 사진 슬라이더"
+            aria-label={ui.parkingSliderAria}
           >
             {block.items.map((item, i) => (
               <div
@@ -517,14 +519,14 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
                 ) : (
                   <div
                     role="img"
-                    aria-label={`${item.label} 사진 자리`}
+                    aria-label={photoSlotAria(ui, item.label)}
                     className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-amber-400/80 bg-gradient-to-br from-amber-100 to-orange-50 p-3 text-center shadow-md"
                   >
                     <span className="text-xs font-semibold text-amber-950">
                       {item.label}
                     </span>
                     <span className="text-[0.65rem] text-amber-900/65">
-                      좌우로 넘겨 보세요
+                      {ui.parkingSwipeHint}
                     </span>
                   </div>
                 )}
@@ -563,7 +565,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
           </p>
           <div
             role="img"
-            aria-label="주차장 약도 또는 지도 이미지 자리"
+            aria-label={ui.mapPlaceholderAria}
             className="flex min-h-[min(55vw,20rem)] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-amber-400/70 bg-gradient-to-b from-amber-100/40 via-white to-orange-50/50 py-16 shadow-inner sm:min-h-[22rem] md:min-h-[26rem]"
           >
             {block.imageSrc && block.imageSrc.trim() ? (
@@ -603,7 +605,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
             {block.title}
           </h2>
           {block.children.map((child, i) =>
-            renderBlock(child, `${disambiguator}-c-${i}`),
+            renderBlock(child, `${disambiguator}-c-${i}`, ui),
           )}
         </section>
       );
@@ -656,7 +658,7 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
                       className="text-[0.65rem] font-semibold uppercase tracking-wide text-amber-800/75"
                       aria-hidden
                     >
-                      도보
+                      {ui.restaurantWalkBadge}
                     </span>
                     {r.walk}
                   </p>
@@ -671,13 +673,19 @@ function renderBlock(block: SiteBlock, disambiguator: string) {
   }
 }
 
-export function SiteSectionView({ section }: { section: SiteSection }) {
+export function SiteSectionView({
+  section,
+  ui,
+}: {
+  section: SiteSection;
+  ui: SiteUi;
+}) {
   const shell = SECTION_SHELL[section.theme] ?? SECTION_SHELL.intro;
   const blanketAria =
     section.id === "service"
-      ? "봉사 안내"
+      ? ui.serviceSectionAria
       : section.id === "etc"
-        ? "기타 안내"
+        ? ui.etcSectionAria
         : undefined;
   const labelledBy =
     blanketAria != null
@@ -697,7 +705,7 @@ export function SiteSectionView({ section }: { section: SiteSection }) {
       aria-labelledby={labelledBy}
       className={shell}
     >
-      {section.blocks.map((b, i) => renderBlock(b, `${section.id}-${i}`))}
+      {section.blocks.map((b, i) => renderBlock(b, `${section.id}-${i}`, ui))}
     </section>
   );
 }
